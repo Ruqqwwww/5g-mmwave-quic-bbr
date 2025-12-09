@@ -53,3 +53,14 @@ cmake-build-release/
 
 # Ignore local cache used by e.g. clangd
 .cache/
+
+# === Tambahan khusus ns3-mmwave ===
+build/
+build-*/
+cmake-build*/
+*.pcap
+*.pcapng
+*.tr
+*.log
+logs/
+*.zip

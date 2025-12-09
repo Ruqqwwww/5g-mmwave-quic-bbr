@@ -1,0 +1,17 @@
+root,label,metric,file,rows,time_min,time_max,dt_median,throughput_mean,throughput_min,throughput_max,latency_mean,latency_min,latency_max,jitter_mean,jitter_min,jitter_max,loss_mean,loss_min,loss_max,qbytes_mean,qbytes_min,qbytes_max,qpkts_mean,qpkts_min,qpkts_max,cwnd_mean,cwnd_min,cwnd_max,pos_mean,pos_min,pos_max
+./log-bbr,BBR,throughput,throughput-bbr-log.csv,597,0.5,60.0,0.0,3.555677480737019,0.0,19.40448,,,,,,,,,,,,,,,,,,,,,
+./log-bbr,BBR,latency,latency-bbr-log.csv,597,0.5,60.0,0.0,,,,6.231037726968174,0.0,15.000087,,,,,,,,,,,,,,,,,,
+./log-bbr,BBR,jitter,jitter-bbr-log.csv,597,0.5,60.0,0.0,,,,,,,0.051946144053601345,0.0,15.000087,,,,,,,,,,,,,,,
+./log-bbr,BBR,loss,packetloss-bbr-log.csv,597,0.5,60.0,0.0,,,,,,,,,,33.54978131323283,0.0,259.183673,,,,,,,,,,,,
+./log-bbr,BBR,qbytes,queue-bytes-bbr-log.csv,198466,0.501886,60.055636,0.0,,,,,,,,,,,,,3522.7171505446777,0.0,8684.0,,,,,,,,,
+./log-bbr,BBR,qpkts,queue-pkts-bbr-log.csv,198466,0.501886,60.055636,0.0,,,,,,,,,,,,,,,,2.469909203591547,0.0,6.0,,,,,,
+./log-bbr,BBR,cwnd,cwnd-bbr-log.csv,135,0.608386,22.645636,0.00987499999999919,,,,,,,,,,,,,,,,,,,210094.64444444445,40000.0,411648.0,,,
+./log-bbr,BBR,pos,position-bbr-log.csv,61,0.0,60.0,1.0,,,,,,,,,,,,,,,,,,,,,,50.0,50.0,50.0
+./log-quic,QUIC,throughput,throughput-quic-log.csv,478,0.5,60.0,0.0,208.01376321338913,0.0,835.632576,,,,,,,,,,,,,,,,,,,,,
+./log-quic,QUIC,latency,latency-quic-log.csv,478,0.5,60.0,0.0,,,,7.783122811715484,0.0,15.000087,,,,,,,,,,,,,,,,,,
+./log-quic,QUIC,jitter,jitter-quic-log.csv,478,0.5,60.0,0.0,,,,,,,0.06487702928870293,0.0,15.000087,,,,,,,,,,,,,,,
+./log-quic,QUIC,loss,packetloss-quic-log.csv,478,0.5,60.0,0.0,,,,,,,,,,20.711297071129707,0.0,200.00224,,,,,,,,,,,,
+./log-quic,QUIC,qbytes,queue-bytes-quic-log.csv,8472094,0.502583,60.483353,0.0,,,,,,,,,,,,,715.0,0.0,1430.0,,,,,,,,,
+./log-quic,QUIC,qpkts,queue-pkts-quic-log.csv,8472094,0.502583,60.483353,0.0,,,,,,,,,,,,,,,,0.5,0.0,1.0,,,,,,
+./log-quic,QUIC,cwnd,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,
+./log-quic,QUIC,pos,position-log.csv,61,0.0,60.0,1.0,,,,,,,,,,,,,,,,,,,,,,50.0,50.0,50.0

@@ -1,0 +1,7 @@
+scenario,variant,rlc_mb,avg_quic_mbps,avg_bbr_mbps,ratio_bbr_over_quic,quic_folder,bbr_folder,fig_throughput
+1,1,5,124.46790315789471,7.662280197368421,0.06156028986564012,logs/sc1-v1-quic-rlc5,logs/sc1-bbr-v1-rlc5,fig-compare/sc1_v1_rlc5_throughput.png
+1,2,50,132.08103164473678,7.917639736842104,0.05994532021932166,logs/sc1-v2-quic-rlc50,logs/sc1-bbr-v2-rlc50,fig-compare/sc1_v2_rlc50_throughput.png
+2,1,5,118.22194940789471,7.409553618421053,0.06267494027573743,logs/sc2-v1-quic-rlc5,logs/sc2-bbr-v1-rlc5,fig-compare/sc2_v1_rlc5_throughput.png
+2,2,50,123.87877440789471,7.173976315789474,0.05791126324972974,logs/sc2-v2-quic-rlc50,logs/sc2-bbr-v2-rlc50,fig-compare/sc2_v2_rlc50_throughput.png
+3,1,5,0.9924915789473685,19.825946907894735,19.975934636062135,logs/sc3-v1-quic-rlc5,logs/sc3-bbr-v1-rlc5,fig-compare/sc3_v1_rlc5_throughput.png
+3,2,50,319.08413999999993,19.655899736842105,0.06160099256842446,logs/sc3-v2-quic-rlc50,logs/sc3-bbr-v2-rlc50,fig-compare/sc3_v2_rlc50_throughput.png
