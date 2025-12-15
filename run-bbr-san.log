@@ -1,0 +1,17 @@
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+[set] PathlossModel=ns3::ThreeGppUmiStreetCanyonPropagationLossModel
+[set] ChannelConditionModel=BuildingsChannelConditionModel (LOS bisa terhalang Building).
+[set] eNB pos=(0,0) h=30 m
+[set] BuildingsHelper installed for CCM
+[info] no obstacle
+[check] useObstacle=0 => no obstacle.
+[PLAN] UE#0 page=0 main=1363647B at t=1.000s -> UE:5000
+[PLAN] UE#0 page=1 main=993301B at t=1.190s -> UE:5000
+[PLAN] UE#0 page=2 main=1368728B at t=1.380s -> UE:5000
+[PLAN] UE#1 page=0 main=1480866B at t=1.010s -> UE:5000
+[PLAN] UE#1 page=1 main=1160867B at t=1.200s -> UE:5000
+[PLAN] UE#1 page=2 main=913939B at t=1.390s -> UE:5000
+[note] CWND/RTT trace attach: sockets=2
+[FLOW] approx aggregate throughput = 1.023733 Mb/s
+[SINK] total bytes received across sinks = 18630928

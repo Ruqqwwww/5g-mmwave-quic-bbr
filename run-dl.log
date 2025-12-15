@@ -1,0 +1,21 @@
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_mmwave-http-quic.dir/mmwave-http-quic.cc.o
+/home/zacky/ns3-mmwave/scratch/mmwave-http-quic.cc:20:1: warning: multi-line comment [-Wcomment]
+   20 | //   ./ns3 run "scratch/mmwave-http-quic --RngRun=111 --simTime=60 --traffic=DL \
+      | ^
+/home/zacky/ns3-mmwave/scratch/mmwave-http-quic.cc: In member function ‘virtual void HttpQuicClient::StopApplication()’:
+/home/zacky/ns3-mmwave/scratch/mmwave-http-quic.cc:151:24: warning: ‘bool ns3::EventId::IsRunning() const’ is deprecated: Deprecated in ns-3.42: Use IsPending instead [-Wdeprecated-declarations]
+  151 |     if (m_evt.IsRunning()) Simulator::Cancel(m_evt);
+      |         ~~~~~~~~~~~~~~~^~
+In file included from /home/zacky/ns3-mmwave/build/include/ns3/event-id.h:1,
+                 from /home/zacky/ns3-mmwave/src/core/helper/event-garbage-collector.h:22,
+                 from /home/zacky/ns3-mmwave/build/include/ns3/event-garbage-collector.h:1,
+                 from /home/zacky/ns3-mmwave/build/include/ns3/core-module.h:8,
+                 from /home/zacky/ns3-mmwave/scratch/mmwave-http-quic.cc:36:
+/home/zacky/ns3-mmwave/src/core/model/event-id.h:113:10: note: declared here
+  113 |     bool IsRunning() const;
+      |          ^~~~~~~~~
+[2/2] Linking CXX executable ../build/scratch/ns3.42-mmwave-http-quic-default
+[OUT] logs/20251113-101035
+[FLOW] approx aggregate throughput = 0.053625 Mb/s
+[SAVE] logs/20251113-101035/flow.xml

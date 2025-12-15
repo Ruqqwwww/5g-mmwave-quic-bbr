@@ -1,0 +1,35 @@
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_mmwave-http-bbr.dir/mmwave-http-bbr.cc.o
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc:24:1: warning: multi-line comment [-Wcomment]
+   24 | //   ./ns3 run "scratch/mmwave-http-bbr \
+      | ^
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc: In function ‘std::string Join(const string&, const string&)’:
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc:88:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   88 |   if (a.empty()) return b; return a.back()=='/'? a+b : a+"/"+b;
+      |   ^~
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc:88:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   88 |   if (a.empty()) return b; return a.back()=='/'? a+b : a+"/"+b;
+      |                            ^~~~~~
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc: In function ‘bool AllowLogNow()’:
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc:111:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  111 |   if (!gClipLogs) return true; return Simulator::Now().GetSeconds() <= gLogLimit + 1e-9;
+      |   ^~
+/home/zacky/ns3-mmwave/scratch/mmwave-http-bbr.cc:111:32: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  111 |   if (!gClipLogs) return true; return Simulator::Now().GetSeconds() <= gLogLimit + 1e-9;
+      |                                ^~~~~~
+[2/2] Linking CXX executable ../build/scratch/ns3.42-mmwave-http-bbr-default
+[set] PathlossModel=ns3::ThreeGppUmiStreetCanyonPropagationLossModel
+[set] ChannelConditionModel=BuildingsChannelConditionModel (LOS bisa terhalang Building).
+[set] eNB pos=(0,0) h=30 m
+[set] BuildingsHelper installed for CCM
+[info] obstacle created. Box=[700,844] x |y|<=217 x z<=14.4
+[check] UE crosses obstacle ~ t=11.000..15.000 s
+[PLAN] UE#0 page=0 main=89065B at t=1.000s -> UE:5000
+[PLAN] UE#0 page=1 main=82349B at t=1.190s -> UE:5000
+[PLAN] UE#0 page=2 main=151403B at t=1.380s -> UE:5000
+[PLAN] UE#1 page=0 main=167964B at t=1.010s -> UE:5000
+[PLAN] UE#1 page=1 main=91524B at t=1.200s -> UE:5000
+[PLAN] UE#1 page=2 main=51216B at t=1.390s -> UE:5000
+[note] CWND/RTT trace attach: sockets=2
+[FLOW] approx aggregate throughput = 0.019434 Mb/s
+[SINK] total bytes received across sinks = 259399

@@ -26,9 +26,8 @@ PAD_WITH_LAST = True   # tambah titik di t=SIM_TMAX dengan nilai terakhir
 # Default RLC untuk label yang tidak punya angka RLC di nama folder
 DEFAULT_RLC_MB = 50
 
-# Opsional: smoothing cwnd untuk tampilan yang lebih rapi
-CWND_BIN        = 0.1   # ukuran bin waktu (0.1 s)
-CWND_MAX_POINTS = 400   # maksimum jumlah titik setelah di-smooth
+# Grid waktu uniform untuk cwnd (0.1 s)
+CWND_DT = 0.1
 
 # ===================== CLAMP & PAD HELPERS =====================
 
@@ -61,7 +60,7 @@ def clamp_pad(df, tmax=SIM_TMAX, dt=METRICS_DT, pad=PAD_WITH_LAST):
     return d
 
 
-def clamp_pad_cwnd(df, tmax=SIM_TMAX, dt=METRICS_DT, pad=PAD_WITH_LAST):
+def clamp_pad_cwnd(df, tmax=SIM_TMAX, pad=PAD_WITH_LAST):
     """
     Versi khusus cwnd dengan kolom:
       - Time
@@ -90,40 +89,40 @@ def clamp_pad_cwnd(df, tmax=SIM_TMAX, dt=METRICS_DT, pad=PAD_WITH_LAST):
     return d
 
 
-def smooth_cwnd(df, bin_size=CWND_BIN, max_points=CWND_MAX_POINTS):
+def resample_cwnd_uniform(df, dt=CWND_DT, tmax=SIM_TMAX):
     """
-    Mengurangi kepadatan titik cwnd supaya grafik lebih halus:
-      - Dikelompokkan per bin waktu (mis. 0.1 s), ambil cwnd maksimum.
-      - Jika titik masih terlalu banyak, di-subsample lagi.
-    Tidak mengubah tren utama (masih menunjukkan kapan cwnd naik/turun).
+    Resample cwnd ke grid waktu uniform:
+      t = 0, dt, 2*dt, ..., tmax
+
+    Nilai cwnd di antara event di-hold (forward fill).
+    Ini yang bikin data "tiap 0.1 s" seperti yang kamu minta.
     """
     if df is None or df.empty:
         return df
 
     d = df.copy().sort_values("Time")
+    times = np.arange(0.0, tmax + 1e-9, dt)
 
-    # Bin waktu, misalnya tiap 0.1 s
-    if bin_size is not None and bin_size > 0:
-        d["tbin"] = (d["Time"] / bin_size).round().astype(int) * bin_size
-        d = (
-            d.groupby("tbin", as_index=False)["CwndBytes"]
-            .max()
-            .rename(columns={"tbin": "Time"})
-        )
+    out = pd.DataFrame({"Time": times})
+    # merge_asof: ambil cwnd terakhir <= Time grid (direction='backward')
+    out = pd.merge_asof(
+        out,
+        d,
+        on="Time",
+        direction="backward"
+    )
 
-    # Batasi jumlah titik kalau masih terlalu padat
-    if max_points is not None and len(d) > max_points:
-        idx = np.linspace(0, len(d) - 1, max_points).astype(int)
-        d = d.iloc[idx].reset_index(drop=True)
+    # Sebelum event pertama, isi 0
+    out["CwndBytes"] = out["CwndBytes"].fillna(0.0)
 
-    return d
+    return out
 
 # ===================== FLEXIBLE NAME PARSER =====================
 
 def parse_folder_name(name: str):
     """
     Mendukung 2 mode:
-      1) Mode lama: 'sc<d>...v<d>...rlc<d>...{bbr|quic}'
+      1) Mode lama: 'sc<d>...v<d>...rlc<d>...{quic|bbr}'
       2) Mode label: contoh:
          - 'usk-btsA-titikA-bbr-5Mb'
          - 'usk-btsA-titikA-quic-5Mb'
@@ -385,7 +384,7 @@ def load_cwnd(run_dir):
 
     out = df.rename(columns={tcol: "Time", ccol: "CwndBytes"})[["Time", "CwndBytes"]]
     out = clamp_pad_cwnd(out)
-    out = smooth_cwnd(out)
+    out = resample_cwnd_uniform(out)   # <--- grid 0.1 s, forward-fill
 
     print(f"[DEBUG] load cwnd: {path}, n={len(out)}")
     return out
@@ -544,7 +543,7 @@ def _plot_pair_core(title_slug, title_human, dirs, rlc_for_label=None, dir_for_l
 
             tmax_cw = cw["Time"].max()
             if SIM_TMAX is not None:
-                plt.xlim(0, min(SIM_TMAX, tmax_cw + 0.1))
+                plt.xlim(0, min(SIM_TMAX, tmax_cw + CWND_DT))
 
             ymax = cw["CwndBytes"].max()
             plt.ylim(0, ymax * 1.1)

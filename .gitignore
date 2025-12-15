@@ -9,7 +9,6 @@
 
 *.cwnd
 *.dat
-*.log
 *.mob
 *.pcap
 *.plt
@@ -61,6 +60,4 @@ cmake-build*/
 *.pcap
 *.pcapng
 *.tr
-*.log
-logs/
 *.zip
